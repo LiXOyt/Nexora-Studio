@@ -1,0 +1,653 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXORA STUDIO - Création et personnalisation de serveurs Discord sur mesure.">
+  <title>NEXORA STUDIO | Serveurs Discord Premium</title>
+
+  <style>
+    :root {
+      --gold: #d6aa52;
+      --gold-light: #f5d58b;
+      --black: #080808;
+      --panel: #121212;
+      --text: #f5f2eb;
+      --muted: #aaa49a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(8,8,8,.94);
+      border-bottom: 1px solid #292118;
+      backdrop-filter: blur(12px);
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .brand span { color: var(--gold); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13px;
+      color: #d0cbc1;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    .button {
+      display: inline-block;
+      background: linear-gradient(135deg, #f3d48a, #bd8c35);
+      color: #17110a;
+      padding: 13px 22px;
+      border-radius: 7px;
+      font-weight: bold;
+      transition: .2s;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px #d6aa5233;
+    }
+
+    .button-outline {
+      display: inline-block;
+      padding: 12px 21px;
+      border: 1px solid var(--gold);
+      border-radius: 7px;
+      color: var(--gold-light);
+      font-weight: bold;
+    }
+
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 40%, #4b351b44, transparent 55%),
+        linear-gradient(180deg, #090909, #100d09);
+      padding: 100px 0;
+    }
+
+    .crown {
+      color: var(--gold);
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 8vw, 82px);
+      letter-spacing: 5px;
+      line-height: 1.1;
+    }
+
+    .gold { color: var(--gold); }
+
+    .hero p {
+      max-width: 650px;
+      margin: 25px auto;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    section { padding: 90px 0; }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(28px, 5vw, 42px);
+      margin-bottom: 14px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 45px;
+    }
+
+    .about {
+      background: #0e0e0e;
+      text-align: center;
+    }
+
+    .about-text {
+      max-width: 760px;
+      margin: auto;
+      color: #c4bfb5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #171717, #0d0d0d);
+      border: 1px solid #342a1b;
+      border-radius: 13px;
+      padding: 28px;
+      transition: .25s;
+    }
+
+    .card:hover {
+      border-color: var(--gold);
+      transform: translateY(-5px);
+    }
+
+    .card-icon {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 { margin-bottom: 10px; }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pricing { background: #0e0e0e; }
+
+    .price-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-card.featured {
+      border-color: var(--gold);
+      box-shadow: 0 0 30px #d6aa5215;
+    }
+
+    .popular {
+      position: absolute;
+      top: -13px;
+      right: 20px;
+      background: var(--gold);
+      color: #17110a;
+      padding: 4px 12px;
+      font-size: 10px;
+      font-weight: bold;
+      border-radius: 20px;
+    }
+
+    .price {
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--gold-light);
+      margin: 15px 0;
+    }
+
+    .price small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    ul { list-style: none; margin: 12px 0 24px; }
+
+    li { margin: 9px 0; }
+
+    li::before {
+      content: "✓ ";
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    .price-card .button-outline {
+      margin-top: auto;
+      text-align: center;
+    }
+
+    .extras { background: #080808; }
+
+    .extra-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+      border-bottom: 1px solid #29231a;
+      color: #ddd;
+    }
+
+    .extra-line strong { color: var(--gold-light); }
+
+    .steps {
+      counter-reset: step;
+    }
+
+    .step {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 25px;
+      align-items: flex-start;
+    }
+
+    .number {
+      min-width: 42px;
+      height: 42px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+    }
+
+    .step p { color: var(--muted); font-size: 14px; }
+
+    .portfolio-box {
+      text-align: center;
+      border: 1px dashed #66502b;
+      border-radius: 12px;
+      padding: 45px 20px;
+      color: var(--muted);
+    }
+
+    .faq details {
+      background: var(--panel);
+      border: 1px solid #30271b;
+      border-radius: 9px;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+
+    .faq summary {
+      cursor: pointer;
+      color: var(--gold-light);
+      font-weight: bold;
+    }
+
+    .faq details p {
+      color: var(--muted);
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .contact {
+      background: radial-gradient(ellipse at center, #34241455, #080808 70%);
+      text-align: center;
+    }
+
+    footer {
+      border-top: 1px solid #292118;
+      padding: 30px 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media (max-width: 760px) {
+      nav { display: none; }
+      .grid { grid-template-columns: 1fr; }
+      .hero { min-height: 550px; }
+      section { padding: 65px 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a class="brand" href="#accueil">NEXORA <span>STUDIO</span></a>
+    <nav>
+      <a href="#accueil">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="button" href="#contact">Commander</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="accueil">
+    <div class="container">
+      <div class="crown">♛</div>
+      <div class="eyebrow">Création • Design • Personnalisation</div>
+      <h1>NEXORA <span class="gold">STUDIO</span></h1>
+      <p>
+        Donnez vie à votre communauté avec un serveur Discord
+        professionnel, organisé et entièrement adapté à vos besoins.
+      </p>
+      <div class="actions">
+        <a class="button" href="#tarifs">Découvrir nos offres</a>
+        <a class="button-outline" href="#contact">Nous contacter</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="apropos">
+    <div class="container">
+      <div class="eyebrow">Notre agence</div>
+      <h2 class="section-title">Bienvenue chez <span class="gold">NEXORA</span></h2>
+      <p class="about-text">
+        NEXORA STUDIO accompagne les créateurs, les communautés
+        et les entrepreneurs dans la création de leurs serveurs Discord.
+        Notre objectif : proposer une expérience claire, soignée et
+        personnalisée, du premier salon jusqu'aux fonctionnalités avancées.
+      </p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="eyebrow" style="text-align:center">Ce que nous faisons</div>
+      <h2 class="section-title">Nos <span class="gold">services</span></h2>
+      <p class="section-subtitle">
+        Tout ce qu'il faut pour donner une identité et une structure
+        professionnelle à votre communauté.
+      </p>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-icon">🏗️</div>
+          <h3>Création de serveurs</h3>
+          <p>Catégories, salons, organisation et structure adaptée à votre projet.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🎭</div>
+          <h3>Rôles & permissions</h3>
+          <p>Une hiérarchie claire et des accès configurés selon vos besoins.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🤖</div>
+          <h3>Configuration de bots</h3>
+          <p>Installation et paramétrage de bots utiles à votre communauté.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🎫</div>
+          <h3>Système de tickets</h3>
+          <p>Un espace organisé pour recevoir les demandes de vos membres.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🛡️</div>
+          <h3>Modération</h3>
+          <p>Configuration d'outils pour aider à protéger et gérer votre serveur.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">✨</div>
+          <h3>Personnalisation</h3>
+          <p>Une présentation cohérente avec l'identité de votre communauté.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="tarifs">
+    <div class="container">
+      <div class="eyebrow" style="text-align:center">Nos formules</div>
+      <h2 class="section-title">Des offres <span class="gold">adaptées</span></h2>
+      <p class="section-subtitle">
+        Choisissez la formule correspondant à votre projet.
+        Le contenu final est confirmé avant toute commande.
+      </p>
+
+      <div class="grid">
+        <article class="card price-card">
+          <h3>STARTER</h3>
+          <div class="price">10 €</div>
+          <p>Pour démarrer avec une structure propre.</p>
+          <ul>
+            <li>Création du serveur</li>
+            <li>Catégories et salons</li>
+            <li>Rôles de base</li>
+            <li>Permissions essentielles</li>
+            <li>Organisation générale</li>
+          </ul>
+          <a class="button-outline" href="#contact">Choisir Starter</a>
+        </article>
+
+        <article class="card price-card featured">
+          <span class="popular">FORMULE COMPLÈTE</span>
+          <h3>PREMIUM</h3>
+          <div class="price">25 €</div>
+          <p>Pour une communauté bien équipée.</p>
+          <ul>
+            <li>Tout le pack Starter</li>
+            <li>Configuration de bots</li>
+            <li>Système de tickets</li>
+            <li>Messages de bienvenue</li>
+            <li>Rôles personnalisés</li>
+            <li>Permissions avancées</li>
+          </ul>
+          <a class="button" href="#contact">Choisir Premium</a>
+        </article>
+
+        <article class="card price-card">
+          <h3>ULTIMATE</h3>
+          <div class="price">45 €</div>
+          <p>Pour une personnalisation approfondie.</p>
+          <ul>
+            <li>Tout le pack Premium</li>
+            <li>Personnalisation avancée</li>
+            <li>Modération configurée</li>
+            <li>Organisation complète</li>
+            <li>Fonctionnalités supplémentaires convenues</li>
+            <li>Vérification avant livraison</li>
+          </ul>
+          <a class="button-outline" href="#contact">Choisir Ultimate</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="extras">
+    <div class="container" style="max-width:760px">
+      <div class="eyebrow" style="text-align:center">À la carte</div>
+      <h2 class="section-title">Options <span class="gold">supplémentaires</span></h2>
+      <p class="section-subtitle">Complétez votre commande selon vos besoins.</p>
+
+      <div class="extra-line"><span>Salon supplémentaire</span><strong>1 €</strong></div>
+      <div class="extra-line"><span>Rôle personnalisé</span><strong>1 €</strong></div>
+      <div class="extra-line"><span>Configuration d'un bot supplémentaire</span><strong>5 €</strong></div>
+      <div class="extra-line"><span>Système de tickets seul</span><strong>5 €</strong></div>
+      <div class="extra-line"><span>Personnalisation supplémentaire</span><strong>Dès 5 €</strong></div>
+      <p style="color:var(--muted);font-size:12px;margin-top:18px">
+        Les options sont soumises à validation et peuvent être adaptées
+        au projet. Les éléments déjà inclus dans une formule ne sont
+        pas facturés une seconde fois.
+      </p>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="container">
+      <div class="eyebrow" style="text-align:center">Nos réalisations</div>
+      <h2 class="section-title">Notre <span class="gold">portfolio</span></h2>
+      <p class="section-subtitle">
+        Quelques exemples de projets réalisés par notre agence.
+      </p>
+      <div class="portfolio-box">
+        <div style="font-size:35px;margin-bottom:12px">🖼️</div>
+        <h3>Nos réalisations arrivent bientôt</h3>
+        <p>Cette galerie sera complétée avec nos projets et exemples de serveurs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="container" style="max-width:760px">
+      <div class="eyebrow">Comment ça marche ?</div>
+      <h2 class="section-title">Commander en <span class="gold">4 étapes</span></h2>
+
+      <div class="steps" style="text-align:left;margin-top:35px">
+        <div class="step">
+          <div class="number">01</div>
+          <div><h3>Contact</h3><p>Rejoignez notre Discord et ouvrez un ticket.</p></div>
+        </div>
+        <div class="step">
+          <div class="number">02</div>
+          <div><h3>Votre projet</h3><p>Expliquez-nous le thème et les fonctionnalités souhaitées.</p></div>
+        </div>
+        <div class="step">
+          <div class="number">03</div>
+          <div><h3>Validation</h3><p>Nous confirmons le prix, le contenu et le délai estimé.</p></div>
+        </div>
+        <div class="step">
+          <div class="number">04</div>
+          <div><h3>Création & livraison</h3><p>Nous réalisons votre serveur et vérifions les éléments convenus.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="container" style="max-width:760px">
+      <div class="eyebrow" style="text-align:center">Besoin d'aide ?</div>
+      <h2 class="section-title">Questions <span class="gold">fréquentes</span></h2>
+
+      <details>
+        <summary>Combien de temps prend la création ?</summary>
+        <p>Le délai dépend de la formule et de la complexité du projet. Il est confirmé avant le début de la prestation.</p>
+      </details>
+      <details>
+        <summary>Est-ce que je peux demander un serveur personnalisé ?</summary>
+        <p>Oui ! Décrivez votre idée dans un ticket afin que nous puissions étudier votre demande.</p>
+      </details>
+      <details>
+        <summary>Dois-je donner mon mot de passe Discord ?</summary>
+        <p>Non. Ne communiquez jamais votre mot de passe. Nous définirons une méthode d'accès sécurisée adaptée au projet.</p>
+      </details>
+      <details>
+        <summary>Comment se passe le paiement ?</summary>
+        <p>Le prix et les conditions de paiement sont confirmés avec vous avant le début de la réalisation.</p>
+      </details>
+      <details>
+        <summary>Les modifications sont-elles gratuites ?</summary>
+        <p>Les ajustements prévus dans la prestation sont inclus. Les demandes supplémentaires importantes peuvent faire l'objet d'un devis.</p>
+      </details>
+    </div>
+  </section>
+
+ <section class="contact" id="contact">
+  <div class="container">
+    <div class="crown">♛</div>
+    <div class="eyebrow">Votre projet commence ici</div>
+
+    <h2 class="section-title">
+      Créons votre <span class="gold">serveur Discord</span>
+    </h2>
+
+    <p class="section-subtitle">
+      Une idée ? Un projet ?
+      Rejoignez NEXORA STUDIO et ouvrez un ticket
+      pour commander votre serveur personnalisé.
+    </p>
+
+    <div class="actions">
+      <a class="button"
+         href="https://discord.gg/WhkadFUWb"
+         target="_blank"
+         rel="noopener noreferrer">
+        👑 Rejoindre NEXORA STUDIO
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="brand">NEXORA <span>STUDIO</span></div>
+    <p>Plus qu'un service, une expérience.</p>
+    <p style="margin-top:12px">© <span id="year"></span> NEXORA STUDIO. Tous droits réservés.</p>
+    <p>Site vitrine indépendant, non affilié à Discord Inc.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+<script type="module">
+
+  // Import Firebase
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+  // Import Authentication
+  import {
+    getAuth,
+    sendEmailVerification
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+  // Configuration Firebase
+  const firebaseConfig = {
+    apiKey: "REMETS_TON_API_KEY",
+    authDomain: "nexora-studio-github.firebaseapp.com",
+    projectId: "nexora-studio-github",
+    storageBucket: "nexora-studio-github.firebasestorage.app",
+    messagingSenderId: "612103097452",
+    appId: "REMETS_TON_APP_ID"
+  };
+
+  // Initialisation Firebase
+  const app = initializeApp(firebaseConfig);
+
+  // Initialisation Authentification
+  const auth = getAuth(app);
+
+  console.log("Firebase et Authentification connectés !");
+
+</script>
+</body>
+</html>
